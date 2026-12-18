@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import MaterialIcon from './ui/MaterialIcon'
 import logo from '../assets/logo.png'
 import gcfLogo from '../assets/GCF-Square-500x500-1.png'
+import fgcLogo from '../assets/FGC.png'
 import api from '../services/api'
 
 export function UnifiedFooter() {
@@ -112,19 +113,34 @@ export function UnifiedFooter() {
               <h4 className="font-headline font-bold text-xs uppercase tracking-widest text-pure-white">
                 Partners
               </h4>
-              <a
-                href="https://thegc.org/ca/projects/katonda-talemwa-ministries"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Global Children's Fund - Katonda Talemwa Ministries project (opens in a new tab)"
-                className="inline-block rounded-md overflow-hidden hover:opacity-90 hover:scale-105 transition-all duration-300"
-              >
-                <img
-                  src={gcfLogo}
-                  alt="GCF - Partner of Katonda Talemwa Ministries"
-                  className="h-16 w-16 object-contain select-none"
-                />
-              </a>
+              <div className="flex items-center gap-4">
+                <a
+                  href="https://thegc.org/ca/projects/katonda-talemwa-ministries"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GCF Canada - Katonda Talemwa Ministries project (opens in a new tab)"
+                  className="inline-block rounded-md overflow-hidden hover:opacity-90 hover:scale-105 transition-all duration-300"
+                >
+                  <img
+                    src={gcfLogo}
+                    alt="GCF Canada - Partner of Katonda Talemwa Ministries"
+                    className="h-16 w-16 object-contain select-none"
+                  />
+                </a>
+                <a
+                  href="https://thegc.org/us/projects/katonda-talemwa-ministries"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="FGC USA - Katonda Talemwa Ministries project (opens in a new tab)"
+                  className="inline-block rounded-md overflow-hidden hover:opacity-90 hover:scale-105 transition-all duration-300"
+                >
+                  <img
+                    src={fgcLogo}
+                    alt="FGC USA - Partner of Katonda Talemwa Ministries"
+                    className="h-16 w-16 object-contain select-none"
+                  />
+                </a>
+              </div>
             </div>
 
             {/* <div className="pt-1">

@@ -9,8 +9,10 @@ import api from '../services/api'
 import { isValidEmail, isValidName, sanitizeName, handleNameKeyDown } from '../utils/validation'
 import SEO from '../components/SEO'
 import gcfLogo from '../assets/GCF-Square-500x500-1.png'
+import fgcLogo from '../assets/FGC.png'
 
-const GCF_DONATE_URL = 'https://thegc.org/ca/projects/katonda-talemwa-ministries'
+const GCF_CA_DONATE_URL = 'https://thegc.org/ca/projects/katonda-talemwa-ministries'
+const GCF_US_DONATE_URL = 'https://thegc.org/us/projects/katonda-talemwa-ministries'
 
 const amountOptions: DropdownOption[] = [
   { value: '25', label: '$25 USD', subtitle: 'Medical Care & Relief', icon: 'medical_services' },
@@ -555,33 +557,40 @@ export default function DonatePage() {
             </div>
 
             {/* Donate via GCF */}
-            <div className="mt-6 sm:mt-8 bg-surface border border-outline-variant/40 rounded-2xl sm:rounded-3xl shadow-md shadow-deep-black/5 p-5 sm:p-7 flex flex-col sm:flex-row items-center gap-5 sm:gap-7 text-center sm:text-left">
-              <a
-                href={GCF_DONATE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Donate through GCF (opens in a new tab)"
-                className="shrink-0 rounded-xl overflow-hidden border border-outline-variant/30 hover:shadow-md transition-all"
-              >
-                <img src={gcfLogo} alt="GCF - Partner of Katonda Talemwa Ministries" className="h-20 w-20 object-contain" />
-              </a>
-              <div className="flex-1 space-y-1.5">
+            <div className="mt-6 sm:mt-8 bg-surface border border-outline-variant/40 rounded-2xl sm:rounded-3xl shadow-md shadow-deep-black/5 p-5 sm:p-7 space-y-5">
+              <div className="text-center space-y-1.5">
                 <h3 className="font-headline text-lg sm:text-xl font-black uppercase text-deep-black">
-                  Prefer to give through GCF?
+                  Prefer to give through our partners?
                 </h3>
-                <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
-                  Our partner GCF also accepts donations toward Katonda Talemwa Ministries. Click to continue to their secure giving page.
+                <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed max-w-2xl mx-auto">
+                  Our partners also accept donations toward Katonda Talemwa Ministries. Please choose the link for your country so you can receive the correct tax receipt.
                 </p>
               </div>
-              <a
-                href={GCF_DONATE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="shrink-0 bg-vibrant-green hover:bg-vibrant-green/90 text-pure-white font-headline text-xs sm:text-sm font-black uppercase tracking-wider px-6 py-3.5 rounded-xl shadow-md hover:shadow-lg flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
-              >
-                Donate via GCF
-                <MaterialIcon name="open_in_new" className="text-sm sm:text-base" />
-              </a>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                {[
+                  { region: 'Canada', note: 'For donors in Canada', logo: gcfLogo, url: GCF_CA_DONATE_URL, alt: 'GCF Canada' },
+                  { region: 'United States', note: 'For donors in the USA', logo: fgcLogo, url: GCF_US_DONATE_URL, alt: 'FGC USA' },
+                ].map((p) => (
+                  <div key={p.region} className="border border-outline-variant/30 rounded-xl p-4 flex flex-col items-center text-center gap-3">
+                    <a href={p.url} target="_blank" rel="noopener noreferrer" aria-label={`Donate from ${p.region} (opens in a new tab)`} className="rounded-lg overflow-hidden hover:shadow-md transition-all">
+                      <img src={p.logo} alt={`${p.alt} - Partner of Katonda Talemwa Ministries`} className="h-20 w-20 object-contain" />
+                    </a>
+                    <div>
+                      <div className="font-headline text-sm font-black uppercase text-deep-black">{p.region}</div>
+                      <div className="text-xs text-on-surface-variant">{p.note}</div>
+                    </div>
+                    <a
+                      href={p.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full bg-vibrant-green hover:bg-vibrant-green/90 text-pure-white font-headline text-xs sm:text-sm font-black uppercase tracking-wider px-5 py-3 rounded-xl shadow-md hover:shadow-lg flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
+                    >
+                      Donate from {p.region}
+                      <MaterialIcon name="open_in_new" className="text-sm sm:text-base" />
+                    </a>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </section>
