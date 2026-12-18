@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import MaterialIcon from './ui/MaterialIcon'
 import logo from '../assets/logo.png'
+import gcfLogo from '../assets/GCF-Square-500x500-1.png'
 import api from '../services/api'
 
 export function UnifiedFooter() {
@@ -105,6 +106,26 @@ export function UnifiedFooter() {
             <p className="text-xs leading-relaxed text-pure-white/50 font-light">
               Putting the Father&apos;s Love in Action: Katonda Talemwa Ministries (KTM) is dedicated to creating long-term, Christ-centered solutions for orphaned children, vulnerable youth, and families across Uganda.
             </p>
+
+            {/* Partners */}
+            <div className="pt-2 space-y-3">
+              <h4 className="font-headline font-bold text-xs uppercase tracking-widest text-pure-white">
+                Partners
+              </h4>
+              <a
+                href="https://thegc.org/ca/projects/katonda-talemwa-ministries"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Global Children's Fund - Katonda Talemwa Ministries project (opens in a new tab)"
+                className="inline-block rounded-md overflow-hidden hover:opacity-90 hover:scale-105 transition-all duration-300"
+              >
+                <img
+                  src={gcfLogo}
+                  alt="GCF - Partner of Katonda Talemwa Ministries"
+                  className="h-16 w-16 object-contain select-none"
+                />
+              </a>
+            </div>
 
             {/* <div className="pt-1">
               <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-none bg-pure-white/5 border border-pure-white/10 text-xs text-pure-white/70">

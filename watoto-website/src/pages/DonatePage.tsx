@@ -8,6 +8,9 @@ import { IMAGES } from '../data/content'
 import api from '../services/api'
 import { isValidEmail, isValidName, sanitizeName, handleNameKeyDown } from '../utils/validation'
 import SEO from '../components/SEO'
+import gcfLogo from '../assets/GCF-Square-500x500-1.png'
+
+const GCF_DONATE_URL = 'https://thegc.org/ca/projects/katonda-talemwa-ministries'
 
 const amountOptions: DropdownOption[] = [
   { value: '25', label: '$25 USD', subtitle: 'Medical Care & Relief', icon: 'medical_services' },
@@ -549,6 +552,36 @@ export default function DonatePage() {
                   </div>
                 </form>
               )}
+            </div>
+
+            {/* Donate via GCF */}
+            <div className="mt-6 sm:mt-8 bg-surface border border-outline-variant/40 rounded-2xl sm:rounded-3xl shadow-md shadow-deep-black/5 p-5 sm:p-7 flex flex-col sm:flex-row items-center gap-5 sm:gap-7 text-center sm:text-left">
+              <a
+                href={GCF_DONATE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Donate through GCF (opens in a new tab)"
+                className="shrink-0 rounded-xl overflow-hidden border border-outline-variant/30 hover:shadow-md transition-all"
+              >
+                <img src={gcfLogo} alt="GCF - Partner of Katonda Talemwa Ministries" className="h-20 w-20 object-contain" />
+              </a>
+              <div className="flex-1 space-y-1.5">
+                <h3 className="font-headline text-lg sm:text-xl font-black uppercase text-deep-black">
+                  Prefer to give through GCF?
+                </h3>
+                <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+                  Our partner GCF also accepts donations toward Katonda Talemwa Ministries. Click to continue to their secure giving page.
+                </p>
+              </div>
+              <a
+                href={GCF_DONATE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="shrink-0 bg-vibrant-green hover:bg-vibrant-green/90 text-pure-white font-headline text-xs sm:text-sm font-black uppercase tracking-wider px-6 py-3.5 rounded-xl shadow-md hover:shadow-lg flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
+              >
+                Donate via GCF
+                <MaterialIcon name="open_in_new" className="text-sm sm:text-base" />
+              </a>
             </div>
           </div>
         </section>
